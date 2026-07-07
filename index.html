@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Obsidian Achernar — Global Financial Services</title>
+<meta name="description" content="Obsidian Achernar empowers founders, institutions, and investors to compete at a global scale — brokerage, fixed income, wealth management, investment banking, commodities, and advisory." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          graphite: { DEFAULT:'#1d1d1c', deep:'#141413', soft:'#2a2926' },
+          ivory:    { DEFAULT:'#fef9f0', dim:'#f6efe2' },
+          sand:     { DEFAULT:'#f3ede2', dark:'#e8dfcd' },
+          smoke:    { DEFAULT:'#6b665f', soft:'#928d84' },
+          gold:     { DEFAULT:'#c8a233', hi:'#e0c05a', deep:'#8a7016' },
+        },
+        fontFamily: {
+          display: ['"Libre Caslon Condensed"','"Libre Caslon Display"','Georgia','serif'],
+          body:    ['Manrope','ui-sans-serif','system-ui','sans-serif'],
+        },
+        maxWidth: { site:'1440px' },
+      }
+    }
+  }
+</script>
+
+<style>
+  html, body { -webkit-font-smoothing: antialiased; }
+  body { font-family:'Manrope',sans-serif; background:#fef9f0; color:#1d1d1c; }
+  ::selection { background:#c8a233; color:#fef9f0; }
+
+  .font-display { font-family:'Libre Caslon Condensed','Libre Caslon Display',Georgia,serif; }
+  .eyebrow { font-family:'Manrope',sans-serif; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; font-size:0.7rem; }
+
+  #nav { transition: background-color .45s ease, border-color .45s ease, backdrop-filter .45s ease, box-shadow .45s ease; }
+  #nav.scrolled { background:rgba(29,29,28,0.94); backdrop-filter:blur(10px); box-shadow:0 1px 0 rgba(200,162,51,0.25); }
+
+  .navlink { position:relative; }
+  .navlink::after { content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:#c8a233; transition:width .35s ease; }
+  .navlink:hover::after, .navlink.active::after, .navlink:focus-visible::after { width:100%; }
+
+  .btn { transition: background-color .3s ease, color .3s ease, transform .25s ease, border-color .3s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn i { transition: transform .3s ease; }
+  .btn:hover i { transform: translate(2px,-2px); }
+
+  .svc-card { transition: transform .5s cubic-bezier(.2,.7,.2,1), box-shadow .5s ease; }
+  .svc-card:hover { transform: translateY(-6px); box-shadow:0 24px 50px -30px rgba(29,29,28,0.55); }
+  .svc-card img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .svc-card:hover img { transform: scale(1.07); }
+
+  .img-fill { background:#e8dfcd; }
+  .img-fill.dark { background:#2a2926; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline:2px solid #c8a233; outline-offset:3px;
+  }
+
+  .faq-item .faq-body { max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .faq-item.open .faq-body { max-height:340px; }
+  .faq-item.open .faq-icon { transform:rotate(45deg); color:#c8a233; }
+  .faq-icon { transition: transform .35s ease, color .35s ease; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    [data-aos] { opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+
+<body class="antialiased overflow-x-hidden bg-ivory">
+
+<!-- ===================== NAV ===================== -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="h-20 flex items-center gap-8">
+      <a href="#top" class="flex items-center gap-3 shrink-0" aria-label="Obsidian Achernar home">
+        <svg viewBox="0 0 24 24" class="h-7 w-7 text-gold" fill="currentColor" aria-hidden="true">
+          <path d="M12 0 L13.6 10.4 L24 12 L13.6 13.6 L12 24 L10.4 13.6 L0 12 L10.4 10.4 Z"/>
+        </svg>
+        <span class="font-display text-xl tracking-wide text-ivory">Obsidian Achernar</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-10 flex-1 justify-center">
+        <a href="#top"      class="navlink active font-body font-medium text-[15px] text-ivory/90">Home</a>
+        <a href="#about"    class="navlink font-body font-medium text-[15px] text-ivory/90">About Us</a>
+        <a href="#services" class="navlink font-body font-medium text-[15px] text-ivory/90">Services</a>
+        <a href="#partner"  class="navlink font-body font-medium text-[15px] text-ivory/90">Partner Us</a>
+        <a href="#insights" class="navlink font-body font-medium text-[15px] text-ivory/90">Insights</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center shrink-0">
+        <a href="#contact" class="btn border border-ivory/70 text-ivory font-body font-medium text-[15px] px-6 py-3 rounded hover:bg-ivory hover:text-graphite">Contact Us</a>
+      </div>
+
+      <button id="menuBtn" class="lg:hidden ml-auto h-11 w-11 inline-flex items-center justify-center border border-ivory/40 text-ivory rounded" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobilePanel" class="lg:hidden hidden bg-graphite border-t border-graphite-soft">
+    <div class="px-6 py-6 flex flex-col">
+      <a href="#top"      class="mobile-link font-display text-2xl text-ivory py-3 border-b border-graphite-soft">Home</a>
+      <a href="#about"    class="mobile-link font-display text-2xl text-ivory py-3 border-b border-graphite-soft">About Us</a>
+      <a href="#services" class="mobile-link font-display text-2xl text-ivory py-3 border-b border-graphite-soft">Services</a>
+      <a href="#partner"  class="mobile-link font-display text-2xl text-ivory py-3 border-b border-graphite-soft">Partner Us</a>
+      <a href="#insights" class="mobile-link font-display text-2xl text-ivory py-3 border-b border-graphite-soft">Insights</a>
+      <a href="#contact"  class="mobile-link font-display text-2xl text-gold py-3">Contact Us</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative bg-graphite text-ivory overflow-hidden">
+  <img src="https://www.figma.com/api/mcp/asset/6419d9cc-ec0d-47fb-8876-dfa845dbe0e4" alt=""
+       onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover" aria-hidden="true" />
+  <div class="absolute inset-0" style="background:linear-gradient(181deg, rgba(20,20,19,0.64) 2%, rgba(20,20,19,0) 19%), linear-gradient(180deg, rgba(20,20,19,0) 30%, rgba(20,20,19,0.9) 100%);"></div>
+
+  <div class="relative max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="min-h-[92vh] flex flex-col justify-end pb-14 pt-32">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+        <h1 class="font-display leading-[1.08] text-5xl sm:text-6xl lg:text-[4.5rem] max-w-3xl" data-aos="fade-up">
+          We prioritize your success, at a global scale
+        </h1>
+        <div class="lg:w-[440px] flex flex-col gap-8 lg:pb-2" data-aos="fade-up" data-aos-delay="120">
+          <p class="font-body text-base leading-relaxed text-ivory/85">
+            Obsidian Achernar empowers founders, institutions, and investors to compete at a global scale —
+            with the tools, resources, expertise, and technology to achieve global excellence.
+          </p>
+          <a href="#services" class="btn self-start bg-gold text-graphite font-body font-semibold px-7 py-4 rounded inline-flex items-center gap-3">
+            Explore our services <i class="fa-solid fa-arrow-right text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BRANDS / TRUST ===================== -->
+<section class="bg-ivory py-14 lg:py-20 border-b border-sand-dark">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <p class="font-body text-smoke text-lg lg:text-xl max-w-3xl" data-aos="fade-up">
+      Trusted by founders, regional players, and financial institutions building smarter growth across three continents.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-12 gap-y-6 opacity-70" data-aos="fade-up" data-aos-delay="80">
+      <span class="font-display text-2xl tracking-wide text-graphite/70">Digital Banks</span>
+      <span class="font-display text-2xl tracking-wide text-graphite/70">Payment Networks</span>
+      <span class="font-display text-2xl tracking-wide text-graphite/70">Capital Markets</span>
+      <span class="font-display text-2xl tracking-wide text-graphite/70">RegTech</span>
+      <span class="font-display text-2xl tracking-wide text-graphite/70">Wealth Platforms</span>
+      <span class="font-display text-2xl tracking-wide text-graphite/70">Commodities</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT / WHO WE SERVE ===================== -->
+<section id="about" class="bg-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+
+      <!-- Left media + stat -->
+      <div class="flex flex-col gap-8" data-aos="fade-up">
+        <div class="img-fill rounded-xl overflow-hidden aspect-[16/9]">
+          <img src="https://www.figma.com/api/mcp/asset/3e300d9d-6d26-44ac-ab52-cdc51e4acefc" alt="Obsidian Achernar professionals"
+               onerror="this.style.display='none'" class="h-full w-full object-cover" />
+        </div>
+        <div class="grid grid-cols-[auto_1fr] gap-8 items-end">
+          <div>
+            <p class="font-display text-6xl lg:text-7xl text-graphite leading-none"><span class="count" data-target="10">0</span>+</p>
+            <p class="mt-3 font-body font-medium text-graphite">Years of focus</p>
+          </div>
+          <div class="border-l border-sand-dark pl-8">
+            <div class="flex -space-x-3 mb-3">
+              <span class="h-9 w-9 rounded-full bg-gold border-2 border-ivory"></span>
+              <span class="h-9 w-9 rounded-full bg-graphite border-2 border-ivory"></span>
+              <span class="h-9 w-9 rounded-full bg-smoke border-2 border-ivory"></span>
+            </div>
+            <p class="font-body text-sm text-smoke leading-relaxed max-w-xs">A team of highly skilled professionals across Africa, working to help clients achieve global success.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right header + audience cards -->
+      <div class="flex flex-col" data-aos="fade-up" data-aos-delay="120">
+        <p class="eyebrow text-gold-deep flex items-center gap-3"><span class="h-px w-8 bg-gold"></span> Who we serve</p>
+        <h2 class="mt-6 font-display text-4xl lg:text-[3.2rem] leading-[1.1] text-graphite">
+          Helping clients compete at a global scale
+        </h2>
+        <p class="mt-5 font-body text-smoke leading-relaxed max-w-xl">
+          We work at the point where ambition meets opportunity — empowering our clients with the expertise
+          and technology to build, preserve, and grow lasting wealth.
+        </p>
+
+        <div class="mt-10 flex flex-col gap-4">
+          <div class="bg-sand rounded-xl p-6 lg:p-7 flex items-start gap-5">
+            <span class="mt-1 h-11 w-11 rounded bg-graphite text-gold flex items-center justify-center shrink-0"><i class="fa-solid fa-briefcase"></i></span>
+            <div>
+              <h3 class="font-display text-2xl text-graphite">Founders &amp; growing enterprises</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">Capital optimisation and market strategy that hold up under scrutiny — from first move to global scale.</p>
+            </div>
+          </div>
+          <div class="bg-sand rounded-xl p-6 lg:p-7 flex items-start gap-5">
+            <span class="mt-1 h-11 w-11 rounded bg-graphite text-gold flex items-center justify-center shrink-0"><i class="fa-solid fa-landmark"></i></span>
+            <div>
+              <h3 class="font-display text-2xl text-graphite">Institutions &amp; regional players</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">Expansion, compliance, and operating models engineered for new geographies and enterprise scale.</p>
+            </div>
+          </div>
+          <div class="bg-sand rounded-xl p-6 lg:p-7 flex items-start gap-5">
+            <span class="mt-1 h-11 w-11 rounded bg-graphite text-gold flex items-center justify-center shrink-0"><i class="fa-solid fa-chart-pie"></i></span>
+            <div>
+              <h3 class="font-display text-2xl text-graphite">Investors &amp; high-net-worth individuals</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">Bespoke portfolios and advisory that make money work for you across markets and asset classes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES / OFFERINGS ===================== -->
+<section id="services" class="bg-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8" data-aos="fade-up">
+      <h2 class="font-display text-4xl lg:text-[3.5rem] leading-[1.12] text-graphite">
+        Comprehensive global<br class="hidden lg:block"> financial solutions
+      </h2>
+      <div class="lg:max-w-md lg:pb-3">
+        <p class="font-body font-light text-smoke leading-relaxed">
+          A full-spectrum capability — from currency markets to advisory — built around your goals and long-term vision.
+        </p>
+        <a href="#contact" class="btn mt-6 inline-flex items-center gap-3 bg-graphite text-ivory font-body font-medium px-5 py-3 rounded hover:bg-graphite-deep">
+          Browse all services <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+      <!-- 01 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Currency</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/57391318-32bf-48c3-b7ea-d8e0f82b0f0f" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Forex Brokerage</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Deep liquidity across major and emerging currency pairs — transacting without borders.</p>
+        </div>
+      </article>
+      <!-- 02 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="60">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Yield</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/7ead573f-cbe1-488f-b7b7-8cc4fa535654" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Fixed Income</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Sovereign and corporate debt strategies built for yield, stability, and disciplined risk.</p>
+        </div>
+      </article>
+      <!-- 03 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="120">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Payments</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/a1b6ea5f-ea8e-426f-bd38-5417a9d47547" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Global Payments</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Cross-border settlement that moves money quickly, securely, and at scale.</p>
+        </div>
+      </article>
+      <!-- 04 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="180">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Capital</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/5680bd3b-4e00-439d-a11f-cbaee0f86030" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Investment Banking</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Capital raising, M&amp;A, and strategic advisory for ambitious institutions and founders.</p>
+        </div>
+      </article>
+      <!-- 05 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Markets</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/dac2d974-9056-4986-ae8e-5cb0a7edf482" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Commodities</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Access to energy, metals, and agricultural markets — transacting without borders.</p>
+        </div>
+      </article>
+      <!-- 06 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="60">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Technology</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/af5969b5-a46e-44b8-a8a0-3caf3780bc25" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Technology</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Trading, analytics, and infrastructure that give clients a decisive technical edge.</p>
+        </div>
+      </article>
+      <!-- 07 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="120">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Wealth</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/06eea2e1-28d2-428e-bcc4-1b5244c2f838" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Wealth Management</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Making money work for you — bespoke portfolios aligned to your goals and horizon.</p>
+        </div>
+      </article>
+      <!-- 08 -->
+      <article class="svc-card bg-sand rounded-xl p-6 flex flex-col gap-10 overflow-hidden" data-aos="fade-up" data-aos-delay="180">
+        <div class="flex items-start justify-between">
+          <span class="bg-ivory text-graphite font-body font-medium text-sm px-4 py-1.5 rounded">Advisory</span>
+          <div class="img-fill rounded overflow-hidden h-[88px] w-[128px]">
+            <img src="https://www.figma.com/api/mcp/asset/409ccaa1-88d7-49a0-9acc-452cf9fc0169" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-2xl text-graphite">Advisory Services</h3>
+          <p class="mt-2 font-body font-light text-smoke leading-relaxed">Trusted counsel on strategy, risk, and expansion — from first move to global scale.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATEMENT BAND ===================== -->
+<section class="relative bg-graphite text-ivory py-24 lg:py-32 overflow-hidden">
+  <img src="https://www.figma.com/api/mcp/asset/559e46bb-fa91-4d38-a673-8f3775fb52e2" alt=""
+       onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover opacity-20" aria-hidden="true" />
+  <div class="absolute inset-0" style="background:linear-gradient(90deg, rgba(20,20,19,0.95) 0%, rgba(20,20,19,0.78) 55%, rgba(20,20,19,0.55) 100%);"></div>
+  <div class="relative max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <p class="eyebrow text-gold flex items-center gap-3" data-aos="fade-up"><span class="h-px w-8 bg-gold"></span> Our tradition</p>
+    <h2 class="mt-7 font-display text-5xl sm:text-6xl lg:text-[5rem] leading-[1.05] max-w-4xl" data-aos="fade-up" data-aos-delay="80">
+      Your success. <span class="text-gold">Our tradition.</span>
+    </h2>
+    <p class="mt-8 font-body text-lg text-ivory/75 max-w-2xl leading-relaxed" data-aos="fade-up" data-aos-delay="140">
+      For more than a decade, we have had one focus — you, our clients. We empower you with the tools,
+      resources, expertise, and technology to compete and win at a global scale.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== WHY OA / VALUES ===================== -->
+<section class="bg-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-aos="fade-up">
+      <h2 class="font-display text-4xl lg:text-[3.2rem] leading-[1.1] text-graphite">Why Obsidian Achernar</h2>
+      <p class="font-body font-light text-smoke leading-relaxed lg:max-w-md lg:pb-2">
+        A precision-led practice grounded in integrity, discipline, and a genuine partnership with every client.
+      </p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-3 gap-6">
+      <!-- value -->
+      <div class="bg-sand rounded-xl p-8 flex flex-col" data-aos="fade-up">
+        <span class="h-12 w-12 rounded bg-graphite text-gold flex items-center justify-center"><i class="fa-solid fa-scale-balanced"></i></span>
+        <h3 class="mt-6 font-display text-2xl text-graphite">Integrity-first approach</h3>
+        <p class="mt-3 font-body font-light text-smoke leading-relaxed">Straight counsel, transparent terms, and decisions we would make with our own capital.</p>
+      </div>
+      <!-- wide value -->
+      <div class="bg-graphite text-ivory rounded-xl p-8 flex flex-col lg:col-span-2" data-aos="fade-up" data-aos-delay="80">
+        <span class="h-12 w-12 rounded bg-gold text-graphite flex items-center justify-center"><i class="fa-solid fa-hourglass-half"></i></span>
+        <h3 class="mt-6 font-display text-3xl">Long-term investment discipline</h3>
+        <p class="mt-3 font-body font-light text-ivory/70 leading-relaxed max-w-2xl">We build for the next order of magnitude, not the next quarter — protecting capital while positioning it to grow through every cycle.</p>
+      </div>
+      <!-- image -->
+      <div class="img-fill dark rounded-xl overflow-hidden min-h-[240px] lg:col-span-2" data-aos="fade-up">
+        <img src="https://www.figma.com/api/mcp/asset/3e300d9d-6d26-44ac-ab52-cdc51e4acefc" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+      </div>
+      <!-- value -->
+      <div class="bg-sand rounded-xl p-8 flex flex-col" data-aos="fade-up" data-aos-delay="80">
+        <span class="h-12 w-12 rounded bg-graphite text-gold flex items-center justify-center"><i class="fa-solid fa-earth-africa"></i></span>
+        <h3 class="mt-6 font-display text-2xl text-graphite">Global reach, local depth</h3>
+        <p class="mt-3 font-body font-light text-smoke leading-relaxed">Rooted in Africa, connected across three continents — expertise that travels with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="bg-sand py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+      <div data-aos="fade-up">
+        <p class="eyebrow text-gold-deep flex items-center gap-3"><span class="h-px w-8 bg-gold"></span> How we work</p>
+        <h2 class="mt-6 font-display text-4xl lg:text-[3.2rem] leading-[1.1] text-graphite">A clear path from<br>strategy to results</h2>
+        <p class="mt-5 font-body font-light text-smoke leading-relaxed max-w-md">
+          Every engagement is precision-led and outcome-defined. We plot the course, then walk it with you.
+        </p>
+        <div class="img-fill rounded-xl overflow-hidden aspect-[16/10] mt-10 max-w-md">
+          <img src="https://www.figma.com/api/mcp/asset/94120bc5-224f-4701-a2a4-a575eb80a736" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+        </div>
+      </div>
+
+      <div class="relative" data-aos="fade-up" data-aos-delay="120">
+        <div class="absolute left-[27px] top-8 bottom-8 w-px bg-graphite/15 hidden sm:block"></div>
+        <div class="flex flex-col gap-8">
+          <div class="flex items-start gap-6">
+            <span class="relative z-10 h-14 w-14 rounded-full bg-graphite text-gold font-display text-2xl flex items-center justify-center shrink-0">1</span>
+            <div class="pt-2">
+              <h3 class="font-display text-2xl text-graphite">Discovery</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">We start by understanding your goals, markets, and constraints in depth.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6">
+            <span class="relative z-10 h-14 w-14 rounded-full bg-graphite text-gold font-display text-2xl flex items-center justify-center shrink-0">2</span>
+            <div class="pt-2">
+              <h3 class="font-display text-2xl text-graphite">Strategy</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">A defensible plan — positioning, structure, and sequencing built for scale.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6">
+            <span class="relative z-10 h-14 w-14 rounded-full bg-graphite text-gold font-display text-2xl flex items-center justify-center shrink-0">3</span>
+            <div class="pt-2">
+              <h3 class="font-display text-2xl text-graphite">Execution</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">We stay in the room for the hard decisions and deliver measurable outcomes.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-6">
+            <span class="relative z-10 h-14 w-14 rounded-full bg-gold text-graphite font-display text-2xl flex items-center justify-center shrink-0">4</span>
+            <div class="pt-2">
+              <h3 class="font-display text-2xl text-graphite">Partnership</h3>
+              <p class="mt-2 font-body font-light text-smoke leading-relaxed">A lasting relationship that compounds — we grow as you grow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTNER US / POSITIVE CHANGE ===================== -->
+<section id="partner" class="bg-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="img-fill dark rounded-xl overflow-hidden aspect-[5/4] order-2 lg:order-1" data-aos="fade-up">
+        <img src="https://www.figma.com/api/mcp/asset/94120bc5-224f-4701-a2a4-a575eb80a736" alt="Community initiatives across Africa"
+             onerror="this.style.display='none'" class="h-full w-full object-cover" />
+      </div>
+      <div class="order-1 lg:order-2" data-aos="fade-up" data-aos-delay="100">
+        <p class="eyebrow text-gold-deep flex items-center gap-3"><span class="h-px w-8 bg-gold"></span> Partner us</p>
+        <h2 class="mt-6 font-display text-4xl lg:text-[3.2rem] leading-[1.1] text-graphite">Bringing positive change</h2>
+        <p class="mt-6 font-body text-smoke leading-relaxed max-w-xl">
+          Our passion also lies in helping those who are less privileged break through barriers to succeed in education —
+          through social initiatives targeted at underserved communities across Africa, alongside many other charities we support.
+        </p>
+        <a href="#contact" class="btn mt-8 inline-flex items-center gap-3 bg-graphite text-ivory font-body font-medium px-7 py-4 rounded hover:bg-graphite-deep">
+          Partner with us <i class="fa-solid fa-arrow-right text-sm"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="bg-graphite text-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-aos="fade-up">
+      <h2 class="font-display text-4xl lg:text-[3.2rem] leading-[1.1]">What our clients say</h2>
+      <p class="font-body font-light text-ivory/60 leading-relaxed lg:max-w-md">Relationships measured in decades, not deals.</p>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- profile -->
+      <div class="lg:col-span-3 bg-graphite-soft rounded-xl p-8 flex flex-col justify-between" data-aos="fade-up">
+        <i class="fa-solid fa-quote-right text-3xl text-gold"></i>
+        <div class="mt-10 flex items-center gap-4">
+          <span class="h-14 w-14 rounded-full bg-gold text-graphite font-display text-xl flex items-center justify-center">RD</span>
+          <div>
+            <p class="font-display text-lg text-ivory">R. Daniels</p>
+            <p class="font-body text-sm text-ivory/55">Chief Executive, Regional Digital Bank</p>
+          </div>
+        </div>
+      </div>
+      <!-- text + numbers -->
+      <div class="lg:col-span-6 bg-graphite-soft rounded-xl p-8 lg:p-10 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="80">
+        <blockquote class="font-display text-2xl lg:text-[1.9rem] leading-[1.4]">
+          &ldquo;Obsidian Achernar didn&rsquo;t hand us a deck and leave. They plotted the route, sat in the room for every hard decision, and got us to market before our competitors finished their paperwork.&rdquo;
+        </blockquote>
+        <div class="mt-10 grid grid-cols-2 gap-6 pt-8 border-t border-ivory/10">
+          <div>
+            <p class="font-display text-4xl text-gold"><span class="count" data-target="95">0</span>%</p>
+            <p class="mt-1 font-body text-sm text-ivory/55">Client retention across mandates</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl text-gold flex items-center gap-2"><span class="count" data-target="4.5" data-decimals="1">0</span>
+              <span class="text-gold text-base"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></span>
+            </p>
+            <p class="mt-1 font-body text-sm text-ivory/55">Average client satisfaction</p>
+          </div>
+        </div>
+      </div>
+      <!-- image -->
+      <div class="lg:col-span-3 img-fill dark rounded-xl overflow-hidden min-h-[240px]" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://www.figma.com/api/mcp/asset/3e300d9d-6d26-44ac-ab52-cdc51e4acefc" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT / CTA FORM ===================== -->
+<section id="contact" class="bg-ivory py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20">
+      <!-- left -->
+      <div data-aos="fade-up">
+        <p class="eyebrow text-gold-deep flex items-center gap-3"><span class="h-px w-8 bg-gold"></span> Contact us</p>
+        <h2 class="mt-6 font-display text-4xl lg:text-[3.4rem] leading-[1.08] text-graphite">Let&rsquo;s build your advantage</h2>
+        <p class="mt-6 font-body text-smoke leading-relaxed max-w-md">
+          Tell us where you want to compete. We&rsquo;ll bring the tools, expertise, and reach to help you get there.
+        </p>
+
+        <div class="mt-10 space-y-6">
+          <div class="flex items-center gap-4">
+            <span class="h-12 w-12 rounded bg-sand text-graphite flex items-center justify-center"><i class="fa-solid fa-phone"></i></span>
+            <div>
+              <p class="eyebrow text-smoke" style="font-size:0.6rem;">Telephone</p>
+              <a href="tel:+442031234567" class="font-display text-xl text-graphite hover:text-gold-deep transition-colors">+44 (0) 203 123 4567</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="h-12 w-12 rounded bg-sand text-graphite flex items-center justify-center"><i class="fa-solid fa-envelope"></i></span>
+            <div>
+              <p class="eyebrow text-smoke" style="font-size:0.6rem;">Email</p>
+              <a href="mailto:info@obsidianachernar.com" class="font-display text-xl text-graphite hover:text-gold-deep transition-colors">info@obsidianachernar.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 bg-sand rounded-xl p-6 flex items-start gap-4 max-w-md">
+          <span class="h-12 w-12 rounded-full bg-gold text-graphite font-display text-lg flex items-center justify-center shrink-0">EH</span>
+          <div>
+            <p class="font-body font-light text-smoke leading-relaxed text-sm">&ldquo;Whatever your ambition, we&rsquo;ll meet you where you are — and help you get where you&rsquo;re going.&rdquo;</p>
+            <p class="mt-2 font-display text-graphite">Elena Hart <span class="font-body text-sm text-smoke">· Managing Partner</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- form -->
+      <div data-aos="fade-up" data-aos-delay="100">
+        <form id="contactForm" novalidate class="bg-sand rounded-xl p-7 lg:p-9">
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="name" class="block font-body font-medium text-sm text-graphite mb-2">Full name</label>
+              <input id="name" name="name" type="text" required class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors" placeholder="Jane Doe" />
+            </div>
+            <div>
+              <label for="email" class="block font-body font-medium text-sm text-graphite mb-2">Email</label>
+              <input id="email" name="email" type="email" required class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors" placeholder="jane@company.com" />
+            </div>
+            <div>
+              <label for="phone" class="block font-body font-medium text-sm text-graphite mb-2">Phone</label>
+              <input id="phone" name="phone" type="tel" class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors" placeholder="+44 …" />
+            </div>
+            <div>
+              <label for="inquiry" class="block font-body font-medium text-sm text-graphite mb-2">Area of interest</label>
+              <div class="relative">
+                <select id="inquiry" name="inquiry" required class="w-full appearance-none bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite focus:border-gold outline-none transition-colors">
+                  <option value="" disabled selected>Select a service…</option>
+                  <option>Forex Brokerage</option><option>Fixed Income</option><option>Global Payments</option>
+                  <option>Investment Banking</option><option>Commodities</option><option>Wealth Management</option>
+                  <option>Advisory Services</option><option>Partner With Us</option><option>General Enquiry</option>
+                </select>
+                <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-gold-deep text-xs pointer-events-none"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label class="block font-body font-medium text-sm text-graphite mb-2">Investment range</label>
+            <div class="grid grid-cols-[1fr_auto_1fr] gap-3 items-center">
+              <input name="min" type="text" class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors" placeholder="Minimum" />
+              <span class="font-body text-smoke text-sm">to</span>
+              <input name="max" type="text" class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors" placeholder="Maximum" />
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <label for="pdate" class="block font-body font-medium text-sm text-graphite mb-2">Preferred consultation date</label>
+            <input id="pdate" name="pdate" type="date" class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite focus:border-gold outline-none transition-colors" />
+          </div>
+
+          <div class="mt-5">
+            <label for="message" class="block font-body font-medium text-sm text-graphite mb-2">Message</label>
+            <textarea id="message" name="message" rows="4" required class="w-full bg-ivory border border-sand-dark rounded px-4 py-3 text-graphite placeholder-smoke-soft focus:border-gold outline-none transition-colors resize-none" placeholder="A few lines on what you're looking to achieve."></textarea>
+          </div>
+
+          <div class="mt-7 flex flex-col sm:flex-row items-center gap-4 justify-between">
+            <p id="formNote" class="font-body text-sm text-smoke">We reply within two business days.</p>
+            <button type="submit" class="btn w-full sm:w-auto bg-gold text-graphite font-body font-semibold px-8 py-4 rounded inline-flex items-center justify-center gap-3">
+              Book a consultation <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INSIGHTS / BLOG ===================== -->
+<section id="insights" class="bg-ivory py-20 lg:py-28 border-t border-sand-dark">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6" data-aos="fade-up">
+      <h2 class="font-display text-4xl lg:text-[3.2rem] leading-[1.1] text-graphite">Latest insights</h2>
+      <a href="#" class="font-body font-medium text-graphite inline-flex items-center gap-2 hover:text-gold-deep transition-colors">View all articles <i class="fa-solid fa-arrow-right text-sm"></i></a>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <article class="svc-card bg-sand rounded-xl overflow-hidden flex flex-col" data-aos="fade-up">
+        <div class="img-fill dark aspect-[16/10] overflow-hidden">
+          <img src="https://www.figma.com/api/mcp/asset/e9e93b54-bd7d-4ee1-bb6d-4a9e93f53b65" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <span class="eyebrow text-gold-deep" style="font-size:0.6rem;">Markets</span>
+          <h3 class="mt-3 font-display text-2xl text-graphite leading-snug">US Fed signals mid-term rate increase</h3>
+          <p class="mt-3 font-body font-light text-smoke leading-relaxed flex-1">What a shifting rate outlook means for emerging-market debt, currency exposure, and the cost of capital.</p>
+          <span class="mt-6 font-body font-medium text-graphite inline-flex items-center gap-2">Read more <i class="fa-solid fa-arrow-right text-xs text-gold-deep"></i></span>
+        </div>
+      </article>
+      <article class="svc-card bg-sand rounded-xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="80">
+        <div class="img-fill dark aspect-[16/10] overflow-hidden">
+          <img src="https://www.figma.com/api/mcp/asset/e9e93b54-bd7d-4ee1-bb6d-4a9e93f53b65" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <span class="eyebrow text-gold-deep" style="font-size:0.6rem;">Fixed Income</span>
+          <h3 class="mt-3 font-display text-2xl text-graphite leading-snug">The case for local-currency African bonds</h3>
+          <p class="mt-3 font-body font-light text-smoke leading-relaxed flex-1">Why domestic sovereign debt is drawing renewed institutional interest, and how to weigh yield against risk.</p>
+          <span class="mt-6 font-body font-medium text-graphite inline-flex items-center gap-2">Read more <i class="fa-solid fa-arrow-right text-xs text-gold-deep"></i></span>
+        </div>
+      </article>
+      <article class="svc-card bg-sand rounded-xl overflow-hidden flex flex-col" data-aos="fade-up" data-aos-delay="160">
+        <div class="img-fill dark aspect-[16/10] overflow-hidden">
+          <img src="https://www.figma.com/api/mcp/asset/e9e93b54-bd7d-4ee1-bb6d-4a9e93f53b65" alt="" onerror="this.style.display='none'" class="h-full w-full object-cover" />
+        </div>
+        <div class="p-7 flex-1 flex flex-col">
+          <span class="eyebrow text-gold-deep" style="font-size:0.6rem;">Payments</span>
+          <h3 class="mt-3 font-display text-2xl text-graphite leading-snug">Cross-border rails realign for global flow</h3>
+          <p class="mt-3 font-body font-light text-smoke leading-relaxed flex-1">How the next generation of settlement infrastructure is cutting cost and time out of international transactions.</p>
+          <span class="mt-6 font-body font-medium text-graphite inline-flex items-center gap-2">Read more <i class="fa-solid fa-arrow-right text-xs text-gold-deep"></i></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="bg-sand py-20 lg:py-28">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16">
+    <div class="grid lg:grid-cols-[320px_1fr] gap-12 lg:gap-20">
+      <div data-aos="fade-up">
+        <p class="eyebrow text-gold-deep flex items-center gap-3"><span class="h-px w-8 bg-gold"></span> FAQ</p>
+        <h2 class="mt-6 font-display text-4xl lg:text-5xl leading-[1.1] text-graphite">Questions,<br>answered</h2>
+        <p class="mt-5 font-body font-light text-smoke leading-relaxed">Everything you need to know before we begin. Still unsure? Reach out any time.</p>
+        <a href="#contact" class="btn mt-8 inline-flex items-center gap-3 bg-graphite text-ivory font-body font-medium px-6 py-3 rounded hover:bg-graphite-deep">Talk to us <i class="fa-solid fa-arrow-right text-sm"></i></a>
+      </div>
+
+      <div class="flex flex-col divide-y divide-graphite/10 border-y border-graphite/10" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-item open">
+          <button class="faq-toggle w-full flex items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl lg:text-2xl text-graphite">Who does Obsidian Achernar work with?</span>
+            <i class="faq-icon fa-solid fa-plus text-graphite shrink-0"></i>
+          </button>
+          <div class="faq-body"><p class="font-body font-light text-smoke leading-relaxed pb-6 max-w-2xl">We partner with founders, growing enterprises, financial institutions, regional players, and high-net-worth investors — anyone looking to compete and win at a global scale.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle w-full flex items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl lg:text-2xl text-graphite">Which services do you offer?</span>
+            <i class="faq-icon fa-solid fa-plus text-graphite shrink-0"></i>
+          </button>
+          <div class="faq-body"><p class="font-body font-light text-smoke leading-relaxed pb-6 max-w-2xl">A full spectrum: forex brokerage, fixed income, global payments, investment banking, commodities, technology, wealth management, and advisory services.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle w-full flex items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl lg:text-2xl text-graphite">How is your approach different?</span>
+            <i class="faq-icon fa-solid fa-plus text-graphite shrink-0"></i>
+          </button>
+          <div class="faq-body"><p class="font-body font-light text-smoke leading-relaxed pb-6 max-w-2xl">We are precision-led and outcome-defined. We plot the course, stay in the room for the hard decisions, and measure success by your results — not by slideware.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle w-full flex items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl lg:text-2xl text-graphite">Where are you based?</span>
+            <i class="faq-icon fa-solid fa-plus text-graphite shrink-0"></i>
+          </button>
+          <div class="faq-body"><p class="font-body font-light text-smoke leading-relaxed pb-6 max-w-2xl">Rooted in Africa and connected across three continents, with a team of highly skilled professionals working to help clients achieve global success.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle w-full flex items-center justify-between gap-6 py-6 text-left">
+            <span class="font-display text-xl lg:text-2xl text-graphite">How do we get started?</span>
+            <i class="faq-icon fa-solid fa-plus text-graphite shrink-0"></i>
+          </button>
+          <div class="faq-body"><p class="font-body font-light text-smoke leading-relaxed pb-6 max-w-2xl">Book a consultation through the form above or email info@obsidianachernar.com. We&rsquo;ll reply within two business days to arrange an initial discovery conversation.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-graphite text-ivory">
+  <div class="max-w-site mx-auto px-6 md:px-10 lg:px-16 py-16 lg:py-20">
+    <div class="grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <a href="#top" class="flex items-center gap-3" aria-label="Obsidian Achernar home">
+          <svg viewBox="0 0 24 24" class="h-7 w-7 text-gold" fill="currentColor" aria-hidden="true">
+            <path d="M12 0 L13.6 10.4 L24 12 L13.6 13.6 L12 24 L10.4 13.6 L0 12 L10.4 10.4 Z"/>
+          </svg>
+          <span class="font-display text-xl tracking-wide">Obsidian Achernar</span>
+        </a>
+        <p class="mt-6 max-w-sm font-body font-light text-ivory/55 leading-relaxed">
+          Global financial services — helping clients compete, and win, at a global scale.
+        </p>
+      </div>
+      <div class="lg:col-span-3">
+        <p class="eyebrow text-ivory/40 mb-5" style="font-size:0.6rem;">Navigate</p>
+        <ul class="space-y-3 font-body">
+          <li><a href="#top" class="text-ivory/70 hover:text-gold transition-colors">Home</a></li>
+          <li><a href="#about" class="text-ivory/70 hover:text-gold transition-colors">About Us</a></li>
+          <li><a href="#services" class="text-ivory/70 hover:text-gold transition-colors">Services</a></li>
+          <li><a href="#partner" class="text-ivory/70 hover:text-gold transition-colors">Partner Us</a></li>
+          <li><a href="#insights" class="text-ivory/70 hover:text-gold transition-colors">Insights</a></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-4">
+        <p class="eyebrow text-ivory/40 mb-5" style="font-size:0.6rem;">Get in touch</p>
+        <a href="mailto:info@obsidianachernar.com" class="font-display text-lg block hover:text-gold transition-colors">info@obsidianachernar.com</a>
+        <a href="tel:+442031234567" class="font-display text-lg block mt-2 hover:text-gold transition-colors">+44 (0) 203 123 4567</a>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="LinkedIn" class="h-11 w-11 rounded border border-graphite-soft flex items-center justify-center text-ivory/70 hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="X" class="h-11 w-11 rounded border border-graphite-soft flex items-center justify-center text-ivory/70 hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="mailto:info@obsidianachernar.com" aria-label="Email" class="h-11 w-11 rounded border border-graphite-soft flex items-center justify-center text-ivory/70 hover:text-gold hover:border-gold transition-colors"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-14 pt-8 border-t border-graphite-soft flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-body text-sm text-ivory/45">© <span id="year">2026</span> Obsidian Achernar. All rights reserved.</p>
+      <p class="font-body text-sm text-ivory/45">Your success · Our tradition</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  AOS.init({ duration: 800, easing:'ease-out-cubic', once:true, offset:80, disable: reduceMotion });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Nav scroll state */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobilePanel = document.getElementById('mobilePanel');
+  menuBtn.addEventListener('click', () => {
+    const open = mobilePanel.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+  document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+    mobilePanel.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded','false');
+    menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }));
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* Count-up */
+  function animateCount(el){
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    if (reduceMotion){ el.textContent = target.toFixed(decimals); return; }
+    const dur = 1400, start = performance.now();
+    (function tick(now){
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = target.toFixed(decimals);
+    })(start);
+  }
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting){ animateCount(e.target); countObs.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.count').forEach(el => countObs.observe(el));
+
+  /* Contact form */
+  const form = document.getElementById('contactForm');
+  const note = document.getElementById('formNote');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const required = ['name','email','inquiry','message'];
+    let ok = true;
+    required.forEach(id => {
+      const f = document.getElementById(id);
+      if (!f.value.trim()){ f.classList.add('!border-gold'); ok = false; } else f.classList.remove('!border-gold');
+    });
+    const email = document.getElementById('email');
+    if (email.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ email.classList.add('!border-gold'); ok = false; }
+    if (!ok){ note.textContent = 'Please complete the highlighted fields.'; note.classList.add('text-gold-deep'); return; }
+    form.innerHTML = '<div class="text-center py-16">'
+      + '<div class="mx-auto h-16 w-16 rounded-full bg-gold text-graphite flex items-center justify-center text-2xl"><i class="fa-solid fa-check"></i></div>'
+      + '<h3 class="mt-8 font-display text-3xl text-graphite">Consultation requested</h3>'
+      + '<p class="mt-4 font-body text-smoke max-w-md mx-auto leading-relaxed">Thank you. A member of our team will be in touch within two business days. You can also reach us directly at <a href="mailto:info@obsidianachernar.com" class="text-gold-deep underline">info@obsidianachernar.com</a>.</p>'
+      + '</div>';
+  });
+</script>
+</body>
+</html>
